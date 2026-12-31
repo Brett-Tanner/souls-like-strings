@@ -1,6 +1,6 @@
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 
-import { IdAttributePlugin } from "@11ty/eleventy";
+import { IdAttributePlugin, InputPathToUrlTransformPlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 
 export default async function(eleventyConfig) {
@@ -22,6 +22,7 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addPlugin(IdAttributePlugin, {
 		checkDuplicates: false,
 	});
+	eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
 	eleventyConfig.addPlugin(feedPlugin, {
 		type: "rss",
 		outputPath: "/feed.xml",
